@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrada Segura - Sistema Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .company-name {
+            font-size: 1.1em;
+            color: #ffeb3b;
+            margin-bottom: 5px;
+        }
+
+        .game-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #ffeb3b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .points {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4caf50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .driver-card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .driver-card:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .driver-card.gold { border-left: 5px solid #ffd700; }
+        .driver-card.silver { border-left: 5px solid #c0c0c0; }
+        .driver-card.bronze { border-left: 5px solid #cd7f32; }
+        .driver-card.current { border: 2px solid #4caf50; }
+
+        .driver-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .driver-stats {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .driver-points {
+            text-align: center;
+        }
+
+        .driver-points .points {
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .challenges {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .challenge {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #ff9800;
+        }
+
+        .challenge.completed {
+            border-left-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .challenge h4 {
+            margin-bottom: 8px;
+            color: #ffeb3b;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 8px 5px;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,107,53,0.4);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(45deg, #4caf50, #8bc34a);
+        }
+
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin: 3px;
+        }
+
+        .badge.gold { background: #ffd700; color: #000; }
+        .badge.silver { background: #c0c0c0; color: #000; }
+        .badge.bronze { background: #cd7f32; }
+
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .prize-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .prize-item:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .prize-item.available {
+            border: 2px solid #4caf50;
+        }
+
+        .prize-item.unavailable {
+            opacity: 0.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin: 5% auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            text-align: center;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .history-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-controls {
+            background: rgba(255,0,0,0.1);
+            border: 1px solid rgba(255,0,0,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .game-board {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .driver-card {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="company-name">TRANSPORTADORA MODELO LTDA</div>
+            <h1>🚛 ESTRADA SEGURA 🏆</h1>
+            <p>Sistema de Gamificação para Segurança</p>
+            <div style="margin-top: 15px;">
+                <span id="currentDriver" class="badge gold">João Silva - Motorista</span>
+                <span class="badge">Nível: Veterano</span>
+            </div>
+        </div>
+
+        <div class="game-tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')">🏠 Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('ranking')">🏆 Ranking</button>
+            <button class="tab-btn" onclick="switchTab('challenges')">🎮 Desafios</button>
+            <button class="tab-btn" onclick="switchTab('prizes')">🎁 Prêmios</button>
+            <button class="tab-btn" onclick="switchTab('history')">📊 Histórico</button>
+        </div>
+
+        <!-- DASHBOARD TAB -->
+        <div id="dashboard" class="tab-content active">
+            <div class="game-board">
+                <div class="card">
+                    <h3>🎯 Seus Pontos Atuais</h3>
+                    <div class="points" id="userPoints">2,450</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%"></div>
+                    </div>
+                    <p style="text-align: center;">Faltam 550 pts para próximo nível</p>
+                    <div style="margin-top: 15px; text-align: center;">
+                        <span class="badge">Veterano da Estrada</span>
+                        <span class="badge">30 Dias Limpo</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Performance Atual</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalHours">156</div>
+                            <div class="stat-label">Horas Seguras</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="deviations">0</div>
+                            <div class="stat-label">Desvios (30d)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="accidents">0</div>
+                            <div class="stat-label">Acidentes (30d)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="avgRating">8.5</div>
+                            <div class="stat-label">Média Geral</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <button class="btn" onclick="openDailyLog()">📝 Registrar Hoje</button>
+                        <button class="btn secondary" onclick="viewStats()">📈 Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🚀 Próximas Metas</h3>
+                    <div class="challenges">
+                        <div class="challenge">
+                            <h4>🎯 Mês Perfeito</h4>
+                            <p>0 desvios + 0 acidentes + média 8+ por 30 dias</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <small>12/30 dias completos - Prêmio: 1000 pontos</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>⚡ Ações Rápidas</h3>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button class="btn" onclick="showSafetyTips()">💡 Dica do Dia</button>
+                        <button class="btn" onclick="reportIncident()">🚨 Relatar Ocorrência</button>
+                        <button class="btn secondary" onclick="shareSuccess()">📱 Compartilhar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RANKING TAB -->
+        <div id="ranking" class="tab-content">
+            <div class="card">
+                <h3>🏆 Ranking Mensal - Segurança</h3>
+                <div class="ranking-list">
+                    <div class="driver-card gold">
+                        <div class="driver-info">
+                            <h4>🥇 João Silva</h4>
+                            <div class="driver-stats">Média: 9.2 | 0 desvios | 0 acidentes | 180h</div>
+                        </div>
+                        <div class="driver-points">
+                            <div class="points">3,200</div>
+                            <div class="badge gold">Campeão</div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-card silver">
+                        <div class="driver-info">
+                            <h4>🥈 Carlos Santos</h4>
+                            <div class="driver-stats">Média: 8.8 | 0 desvios | 0 acidentes | 165h</div>
+                        </div>
+                        <div class="driver-points">
+                            <div class="points">2,890</div>
+                            <div class="badge silver">Vice</div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-card bronze current">
+                        <div class="driver-info">
+                            <h4>🥉 Você</h4>
+                            <div class="driver-stats">Média: 8.5 | 0 desvios | 0 acidentes | 156h</div>
+                        </div>
+                        <div class="driver-points">
+                            <div class="points">2,450</div>
+                            <div class="badge bronze">3º Lugar</div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <div class="driver-info">
+                            <h4>4º Roberto Lima</h4>
+                            <div class="driver-stats">Média: 8.1 | 1 desvio | 0 acidentes | 140h</div>
+                        </div>
+                        <div class="driver-points">
+                            <div class="points">2,100</div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <div class="driver-info">
+                            <h4>5º Paulo Costa</h4>
+                            <div class="driver-stats">Média: 7.8 | 2 desvios | 0 acidentes | 145h</div>
+                        </div>
+                        <div class="driver-points">
+                            <div class="points">1,850</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHALLENGES TAB -->
+        <div id="challenges" class="tab-content">
+            <div class="game-board">
+                <div class="card">
+                    <h3>🎮 Desafios Ativos</h3>
+                    <div class="challenges">
+                        <div class="challenge">
+                            <h4>🎯 Mês Perfeito</h4>
+                            <p>Complete 30 dias: 0 desvios + 0 acidentes + média 8+</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <small>Progresso: 12/30 dias | Prêmio: 1000 pontos</small>
+                        </div>
+                        
+                        <div class="challenge">
+                            <h4>⭐ Média Excelente</h4>
+                            <p>Mantenha média acima de 9.0 por 15 dias consecutivos</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%"></div>
+                            </div>
+                            <small>Progresso: 3/15 dias | Prêmio: 750 pontos</small>
+                        </div>
+                        
+                        <div class="challenge completed">
+                            <h4>🛣️ Semana Limpa</h4>
+                            <p>Complete 7 dias consecutivos sem desvios</p>
+                            <p style="color: #4caf50; margin-top: 10px;">✅ CONCLUÍDO!</p>
+                            <small>Prêmio: 300 pontos recebidos</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🏅 Desafios Especiais</h3>
+                    <div class="challenges">
+                        <div class="challenge">
+                            <h4>🚀 Maratonista da Segurança</h4>
+                            <p>100 horas sem nenhuma ocorrência</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                            <small>Progresso: 78/100 horas | Prêmio: Folga Extra</small>
+                        </div>
+                        
+                        <div class="challenge">
+                            <h4>🎖️ Mentor da Estrada</h4>
+                            <p>Ajude 3 colegas a melhorar suas médias</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%"></div>
+                            </div>
+                            <small>Progresso: 1/3 colegas | Prêmio: Kit Segurança Premium</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIZES TAB -->
+        <div id="prizes" class="tab-content">
+            <div class="card">
+                <h3>🎁 Loja de Prêmios</h3>
+                <p style="margin-bottom: 20px;">Troque seus pontos por prêmios incríveis!</p>
+                
+                <div class="prizes-grid">
+                    <div class="prize-item available">
+                        <h4>⛽ Vale Combustível</h4>
+                        <p>R$ 50,00</p>
+                        <div class="points">1.000 pts</div>
+                        <button class="btn" onclick="redeemPrize('combustivel', 1000)">Resgatar</button>
+                    </div>
+                    
+                    <div class="prize-item available">
+                        <h4>🛠️ Kit Segurança</h4>
+                        <p>Kit completo para caminhão</p>
+                        <div class="points">1.500 pts</div>
+                        <button class="btn" onclick="redeemPrize('kit', 1500)">Resgatar</button>
+                    </div>
+                    
+                    <div class="prize-item unavailable">
+                        <h4>🌴 Folga Extra</h4>
+                        <p>1 dia de descanso</p>
+                        <div class="points">2.500 pts</div>
+                        <button class="btn" disabled>Insuficiente</button>
+                    </div>
+                    
+                    <div class="prize-item unavailable">
+                        <h4>🏆 Bônus Salário</h4>
+                        <p>R$ 200,00 extra</p>
+                        <div class="points">5.000 pts</div>
+                        <button class="btn" disabled>Insuficiente</button>
+                    </div>
+                    
+                    <div class="prize-item available">
+                        <h4>☕ Vale Refeição</h4>
+                        <p>R$ 25,00</p>
+                        <div class="points">500 pts</div>
+                        <button class="btn" onclick="redeemPrize('refeicao', 500)">Resgatar</button>
+                    </div>
+                    
+                    <div class="prize-item available">
+                        <h4>📱 Suporte Celular</h4>
+                        <p>Para o painel</p>
+                        <div class="points">800 pts</div>
+                        <button class="btn" onclick="redeemPrize('suporte', 800)">Resgatar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY TAB -->
+        <div id="history" class="tab-content">
+            <div class="card">
+                <h3>📊 Histórico de Atividades</h3>
+                <div id="historyList">
+                    <div class="history-item">
+                        <div>
+                            <strong>Hoje</strong><br>
+                            8h dirigidas, 0 desvios, 0 acidentes, nota 9
+                        </div>
+                        <div class="points">+180 pts</div>
+                    </div>
+                    <div class="history-item">
+                        <div>
+                            <strong>Ontem</strong><br>
+                            7h dirigidas, 0 desvios, 0 acidentes, nota 8
+                        </div>
+                        <div class="points">+155 pts</div>
+                    </div>
+                    <div class="history-item">
+                        <div>
+                            <strong>2 dias atrás</strong><br>
+                            Resgatou: Vale Combustível R$ 50
+                        </div>
+                        <div class="points">-1.000 pts</div>
+                    </div>
+                    <div class="history-item">
+                        <div>
+                            <strong>3 dias atrás</strong><br>
+                            9h dirigidas, 1 desvio, 0 acidentes, nota 7
+                        </div>
+                        <div class="points">+115 pts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Título</h2>
+            <div id="modalContent">Conteúdo</div>
+            <div style="margin-top: 20px;">
+                <button class="btn" onclick="closeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado do jogo
+        let gameState = {
+            userPoints: 2450,
+            totalHours: 156,
+            deviations: 0,
+            accidents: 0,
+            avgRating: 8.5,
+            currentDriver: "João Silva"
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDisplay();
+            startPeriodicNotifications();
+        });
+
+        function updateDisplay() {
+            document.getElementById('userPoints').textContent = gameState.userPoints.toLocaleString();
+            document.getElementById('totalHours').textContent = gameState.totalHours;
+            document.getElementById('deviations').textContent = gameState.deviations;
+            document.getElementById('accidents').textContent = gameState.accidents;
+            document.getElementById('avgRating').textContent = gameState.avgRating;
+        }
+
+        function switchTab(tabName) {
+            // Esconder todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar aba selecionada
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function openDailyLog() {
+            const content = `
+                <div class="form-group">
+                    <label>Horas dirigidas hoje:</label>
+                    <input type="number" id="hoursInput" min="1" max="16" value="8">
+                </div>
+                <div class="form-group">
+                    <label>Desvios de rota:</label>
+                    <input type="number" id="deviationsInput" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Acidentes:</label>
+                    <select id="accidentsInput">
+                        <option value="0">Nenhum</option>
+                        <option value="1">1 acidente</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sua autoavaliação (1-10):</label>
+                    <input type="number" id="ratingInput" min="1" max="10" value="8">
+                </div>
+                <button class="btn" onclick="submitDailyLog()">Registrar Dia</button>
+            `;
+            
+            showModal('📝 Registro do Dia', content);
+        }
+
+        function submitDailyLog() {
+            const hours = parseInt(document.getElementById('hoursInput').value);
+            const deviations = parseInt(document.getElementById('deviationsInput').value);
+            const accidents = parseInt(document.getElementById('accidentsInput').value);
+            const rating = parseInt(document.getElementById('ratingInput').value);
+            
+            if (!hours || hours < 1 || rating < 1 || rating > 10) {
+                alert('Por favor, preencha todos os campos corretamente.');
+                return;
+            }
+            
+            // Calcular pontos
+            let pointsEarned = hours * 10; // Base: 10 pontos por hora
+            
+            // Bônus por zero desvios
+            if (deviations === 0) pointsEarned += 50;
+            else pointsEarned -= deviations * 25;
+            
+            // Bônus por zero acidentes
+            if (accidents === 0) pointsEarned += 100;
+            else pointsEarned -= 200;
+            
+            // Bônus por boa avaliação
+            if (rating >= 9) pointsEarned += 30;
+            else if (rating >= 8) pointsEarned += 15;
+            
+            pointsEarned = Math.max(pointsEarned, 0); // Não permitir pontos negativos
+            
+            // Atualizar estado
+            gameState.userPoints += pointsEarned;
+            gameState.totalHours += hours;
+            gameState.deviations += deviations;
+            gameState.accidents += accidents;
+            
+            // Recalcular média (simulação simples)
+            gameState.avgRating = ((gameState.avgRating * 29) + rating) / 30;
+            gameState.avgRating = Math.round(gameState.avgRating * 10) / 10;
+            
+            updateDisplay();
+            
+            // Adicionar ao histórico
+            addToHistory(hours, deviations, accidents, rating, pointsEarned);
+            
+            // Verificar conquistas
+            checkAchievements(deviations, accidents, rating);
+            
+            closeModal();
+            
+            const resultContent = `
+                <h3>📊 Resumo do Dia</h3>
+                <div style="margin: 20px 0; text-align: left;">
+                    <p>🕐 Horas: ${hours}h</p>
+                    <p>📍 Desvios: ${deviations}</p>
+                    <p>🚨 Acidentes: ${accidents}</p>
+                    <p>⭐ Autoavaliação: ${rating}/10</p>
+                </div>
+                <div style="font-size: 1.5em; color: #4caf50; margin: 20px 0;">
+                    <strong>+${pointsEarned} pontos!</strong>
+                </div>
+                <p>Total atual: ${gameState.userPoints.toLocaleString()} pontos</p>
+            `;
+            
+            showModal('🎉 Dia Registrado!', resultContent);
+            
+            // Mostrar notificação
+            showNotification(`+${pointsEarned} pontos adicionados!`);
+        }
+
+        function addToHistory(hours, deviations, accidents, rating, points) {
+            const historyList = document.getElementById('historyList');
+            const newItem = document.createElement('div');
+            newItem.className = 'history-item';
+            newItem.innerHTML = `
+                <div>
+                    <strong>Hoje</strong><br>
+                    ${hours}h dirigidas, ${deviations} desvios, ${accidents} acidentes, nota ${rating}
+                </div>
+                <div class="points">+${points} pts</div>
+            `;
+            historyList.insertBefore(newItem, historyList.firstChild);
+        }
+
+        function checkAchievements(deviations, accidents, rating) {
+            if (deviations === 0 && accidents === 0 && rating >= 9) {
+                setTimeout(() => {
+                    showModal('🏆 Nova Conquista!', 
+                        'Parabéns! Você desbloqueou "Dia Perfeito" - Zero desvios, zero acidentes e nota excelente!<br><br>Bônus: +100 pontos extras!');
+                    gameState.userPoints += 100;
+                    updateDisplay();
+                    showNotification('Nova conquista desbloqueada!');
+                }, 2000);
+            }
+        }
+
+        function redeemPrize(prizeType, cost) {
+            if (gameState.userPoints < cost) {
+                showModal('❌ Pontos Insuficientes', 
+                    `Você precisa de ${cost.toLocaleString()} pontos para este prêmio.<br>Pontos atuais: ${gameState.userPoints.toLocaleString()}`);
+                return;
+            }
+            
+            const prizes = {
+                'combustivel': 'Vale Combustível R$ 50,00',
+                'kit': 'Kit Segurança Completo',
+                'refeicao': 'Vale Refeição R$ 25,00',
+                'suporte': 'Suporte para Celular'
+            };
+            
+            gameState.userPoints -= cost;
+            updateDisplay();
+            
+            showModal('🎉 Prêmio Resgatado!', 
+                `Parabéns! Você resgatou:<br><strong>${prizes[prizeType]}</strong><br><br>Procure o RH para retirar seu prêmio.<br><br>Pontos restantes: ${gameState.userPoints.toLocaleString()}`);
+            
+            showNotification('Prêmio resgatado com sucesso!');
+        }
+
+        function showSafetyTips() {
+            const tips = [
+                {
+                    title: "🛣️ Distância Segura",
+                    content: "Mantenha pelo menos 3 segundos de distância do veículo da frente. Em chuva, dobre essa distância."
+                },
+                {
+                    title: "⏰ Pausas Regulares", 
+                    content: "Faça uma pausa de 15 minutos a cada 2 horas. Sua concentração e reflexos agradecem."
+                },
+                {
+                    title: "🔧 Inspeção Diária",
+                    content: "Sempre verifique pneus, freios, luzes e fluidos antes de iniciar a viagem."
+                },
+                {
+                    title: "📱 Foco na Direção",
+                    content: "Use o viva-voz ou pare em local seguro para atender chamadas. Sua vida vale mais."
+                },
+                {
+                    title: "🌙 Descanso Adequado",
+                    content: "Durma pelo menos 8 horas antes de viagens longas. Sonolência é perigosa."
+                },
+                {
+                    title: "🚚 Carga Bem Fixada",
+                    content: "Verifique se a carga está bem distribuída e fixada. Evite surpresas na estrada."
+                }
+            ];
+            
+            const randomTip = tips[Math.floor(Math.random() * tips.length)];
+            
+            showModal(randomTip.title, randomTip.content);
+        }
+
+        function reportIncident() {
+            const content = `
+                <div style="text-align: left;">
+                    <h3>🚨 Como Relatar</h3>
+                    <p><strong>Emergência:</strong> Ligue 190 (Polícia) ou 193 (Bombeiros)</p>
+                    <p><strong>Para a empresa:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>📞 Central: (11) 9999-0000</li>
+                        <li>📱 WhatsApp: (11) 9999-0001</li>
+                        <li>📧 Email: emergencia@empresa.com</li>
+                    </ul>
+                    <hr style="margin: 20px 0;">
+                    <h4>⚠️ Informações Importantes:</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Local exato do ocorrido</li>
+                        <li>Hora e data</li>
+                        <li>Placa do veículo</li>
+                        <li>Descrição detalhada</li>
+                        <li>Fotos (se seguro)</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button class="btn" onclick="simulateCall()">📞 Ligar para Central</button>
+                </div>
+            `;
+            
+            showModal('🚨 Relatar Ocorrência', content);
+        }
+
+        function simulateCall() {
+            closeModal();
+            showModal('📞 Conectando...', 
+                'Conectando com a central de emergência...<br><br><em>(Em um cenário real, esta função abriria o discador do telefone)</em>');
+        }
+
+        function shareSuccess() {
+            const messages = [
+                `🚛 Estou no 3º lugar no ranking de segurança da empresa! 2.450 pontos com 0 desvios e 0 acidentes! #EstradaSegura`,
+                `🏆 Mais um dia seguro na estrada! Média 8.5 e subindo no ranking. Segurança sempre em primeiro lugar! #TransporteSeguro`,
+                `📊 156 horas seguras acumuladas! Orgulho de fazer parte do time que prioriza a segurança. #VetéranoDaEstrada`
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            const content = `
+                <h3>📱 Compartilhar Sucesso</h3>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                    ${randomMessage}
+                </div>
+                <div style="margin-top: 20px;">
+                    <button class="btn" onclick="copyToClipboard('${randomMessage}')">📋 Copiar</button>
+                    <button class="btn secondary" onclick="closeModal()">✅ Pronto</button>
+                </div>
+            `;
+            
+            showModal('📱 Compartilhar', content);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Mensagem copiada!');
+            });
+        }
+
+        function viewStats() {
+            const content = `
+                <h3>📈 Estatísticas Detalhadas</h3>
+                <div style="text-align: left; margin: 20px 0;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px;">
+                            <strong>Este Mês</strong><br>
+                            Horas: ${gameState.totalHours}<br>
+                            Desvios: ${gameState.deviations}<br>
+                            Acidentes: ${gameState.accidents}<br>
+                            Média: ${gameState.avgRating}
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px;">
+                            <strong>Mês Anterior</strong><br>
+                            Horas: 148<br>
+                            Desvios: 1<br>
+                            Acidentes: 0<br>
+                            Média: 8.2
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(76, 175, 80, 0.2); border-radius: 8px;">
+                        <strong>💡 Análise:</strong><br>
+                        Você está melhorando! Menos desvios e média mais alta que o mês passado.
+                        Continue assim para alcançar o 2º lugar!
+                    </div>
+                </div>
+            `;
+            
+            showModal('📈 Suas Estatísticas', content);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function startPeriodicNotifications() {
+            // Simulação de notificações periódicas
+            setInterval(() => {
+                if (Math.random() > 0.95) { // 5% de chance a cada intervalo
+                    const notifications = [
+                        "💡 Lembre-se: verificar os pneus antes da viagem!",
+                        "⏰ Hora de uma pausa! Você dirigiu por mais de 2 horas.",
+                        "🏆 Parabéns! Você está mantendo uma boa sequência!",
+                        "📊 Não esqueça de registrar seu dia de trabalho!",
+                        "🎯 Você está perto de completar um desafio!"
+                    ];
+                    
+                    const randomNotification = notifications[Math.floor(Math.random() * notifications.length)];
+                    showNotification(randomNotification);
+                }
+            }, 30000); // A cada 30 segundos (em produção seria maior)
+        }
+
+        // Fechar modal clicando fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Adicionar funcionalidade de teclado
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Simulação de dados em tempo real (para demonstração)
+        function simulateRealTimeUpdates() {
+            setInterval(() => {
+                // Simular pequenas mudanças nos dados do ranking
+                if (Math.random() > 0.98) {
+                    showNotification("🔄 Ranking atualizado!");
+                }
+            }, 45000);
+        }
+
+        // Iniciar simulações
+        simulateRealTimeUpdates();
+
+        // Função para administradores (modo oculto)
+        function adminMode() {
+            if (confirm("Entrar no modo administrador?")) {
+                const adminContent = `
+                    <div class="admin-controls">
+                        <h3>👨‍💼 Controles do Administrador</h3>
+                        <button class="btn" onclick="resetAllData()">🔄 Reset Dados</button>
+                        <button class="btn" onclick="addBonusPoints()">💰 Adicionar Bônus</button>
+                        <button class="btn" onclick="viewAllDrivers()">👥 Ver Todos Motoristas</button>
+                        <button class="btn" onclick="exportData()">📤 Exportar Dados</button>
+                    </div>
+                `;
+                showModal('👨‍💼 Painel do Administrador', adminContent);
+            }
+        }
+
+        function resetAllData() {
+            if (confirm("Tem certeza? Isso apagará todos os dados!")) {
+                gameState = {
+                    userPoints: 0,
+                    totalHours: 0,
+                    deviations: 0,
+                    accidents: 0,
+                    avgRating: 0,
+                    currentDriver: "Motorista"
+                };
+                updateDisplay();
+                showNotification("Dados resetados!");
+                closeModal();
+            }
+        }
+
+        function addBonusPoints() {
+            const bonus = prompt("Quantos pontos adicionar?");
+            if (bonus && !isNaN(bonus)) {
+                gameState.userPoints += parseInt(bonus);
+                updateDisplay();
+                showNotification(`+${bonus} pontos adicionados!`);
+            }
+        }
+
+        function viewAllDrivers() {
+            const content = `
+                <h3>👥 Todos os Motoristas</h3>
+                <div style="text-align: left; max-height: 300px; overflow-y: auto;">
+                    <p>🥇 João Silva - 3.200 pts</p>
+                    <p>🥈 Carlos Santos - 2.890 pts</p>
+                    <p>🥉 Você - 2.450 pts</p>
+                    <p>4º Roberto Lima - 2.100 pts</p>
+                    <p>5º Paulo Costa - 1.850 pts</p>
+                    <p>6º Maria Oliveira - 1.650 pts</p>
+                    <p>7º José Silva - 1.420 pts</p>
+                    <p>8º Ana Santos - 1.280 pts</p>
+                    <p>9º Pedro Souza - 1.150 pts</p>
+                    <p>10º Lucas Lima - 1.050 pts</p>
+                </div>
+            `;
+            showModal('👥 Lista Completa', content);
+        }
+
+        function exportData() {
+            const data = {
+                timestamp: new Date().toISOString(),
+                gameState: gameState,
+                message: "Dados exportados com sucesso!"
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'estrada_segura_dados.json';
+            a.click();
+            
+            showNotification("Dados exportados!");
+        }
+
+        // Easter egg - combinação de teclas para modo admin
+        let adminKeys = [];
+        document.addEventListener('keydown', function(event) {
+            adminKeys.push(event.key);
+            if (adminKeys.length > 5) adminKeys.shift();
+            
+            if (adminKeys.join('').toLowerCase() === 'admin') {
+                adminMode();
+                adminKeys = [];
+            }
+        });
+
+        console.log("🚛 Sistema Estrada Segura carregado com sucesso!");
+        console.log("💡 Dica: Digite 'admin' para acessar controles especiais");
+    </script>
+</body>
+</html>
